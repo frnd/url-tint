@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL Look and Feel - Options</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+      color: #1f2937;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input[type="color"] {
+      width: 64px;
+      height: 40px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 10px 8px;
+    }
+
+    th {
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    td code {
+      font-size: 13px;
+    }
+
+    td code.host-url {
+      font-weight: 700;
+    }
+
+    .color-preview {
+      display: inline-block;
+      min-width: 110px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #9ca3af;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .inline-host {
+      width: 100%;
+      min-width: 260px;
+    }
+
+    .inline-host.host-modified {
+      font-weight: 700;
+    }
+
+    .inline-color {
+      width: 64px;
+    }
+
+    .color-picker-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-colors {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button.preset-color {
+      border-width: 1px;
+      min-width: 62px;
+      font-weight: 600;
+    }
+
+    button.preset-color.active {
+      outline: 2px solid #111827;
+      outline-offset: 1px;
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button.small {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid #9ca3af;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    button.primary {
+      border-color: #2563eb;
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    #status {
+      margin-top: 14px;
+      font-weight: 600;
+    }
+
+    .hint {
+      margin-top: 6px;
+      color: #4b5563;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+<h1>URL Look and Feel</h1>
+<p>Configure host-based rules with a color picker. If there is no match, Firefox keeps the current
+  theme color.</p>
+
+<div class="field">
+  <label>Configured rules</label>
+  <div class="hint">Valid formats: <code>localhost</code>, <code>staging.example.com</code>, <code>example.com</code>.
+  </div>
+  <table>
+    <thead>
+    <tr>
+      <th>Host</th>
+      <th>Color</th>
+      <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody id="rules-body"></tbody>
+  </table>
+</div>
+
+<div class="actions">
+  <button id="save" class="primary" type="button">Save</button>
+</div>
+
+<p id="status" aria-live="polite"></p>
+
+<script src="options.js"></script>
+</body>
+</html>
+
